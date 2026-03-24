@@ -1,24 +1,22 @@
-import java.util.LinkedHashSet;
+import java.util.HashMap;
+import java.util.Map;
 
 public class Main {
     public static void main(String[] args) {
 
-        // Create LinkedHashSet to maintain order + uniqueness
-        LinkedHashSet<String> train = new LinkedHashSet<>();
+        // Create HashMap to store bogie → capacity
+        HashMap<String, Integer> bogieCapacity = new HashMap<>();
 
-        // Add bogies
-        train.add("Engine");
-        train.add("Sleeper");
-        train.add("Cargo");
-        train.add("Guard");
+        // Insert bogie-capacity mappings
+        bogieCapacity.put("Sleeper", 72);
+        bogieCapacity.put("AC Chair", 54);
+        bogieCapacity.put("First Class", 24);
+        bogieCapacity.put("Cargo", 100); // load capacity (example)
 
-        // Attempt to add duplicate
-        train.add("Sleeper"); // duplicate (will be ignored)
-
-        // Display final train formation
-        System.out.println("Final Train Formation:");
-        for (String bogie : train) {
-            System.out.println(bogie);
+        // Display bogie capacities
+        System.out.println("Bogie Capacity Details:");
+        for (Map.Entry<String, Integer> entry : bogieCapacity.entrySet()) {
+            System.out.println(entry.getKey() + " → " + entry.getValue());
         }
     }
 }
