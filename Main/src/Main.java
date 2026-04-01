@@ -19,23 +19,29 @@ class Bogie {
 public class Main {
     public static void main(String[] args) {
 
-        // Original list (same as UC7)
+        // Reuse list (can include duplicates for grouping test)
         List<Bogie> bogies = new ArrayList<>();
 
         bogies.add(new Bogie("Sleeper", 72));
         bogies.add(new Bogie("AC Chair", 56));
         bogies.add(new Bogie("First Class", 24));
+        bogies.add(new Bogie("Sleeper", 70));   // duplicate type
+        bogies.add(new Bogie("AC Chair", 60));  // duplicate type
 
-        // 🔷 Stream Filtering (capacity > 60)
-        List<Bogie> filteredBogies = bogies.stream()
-                .filter(b -> b.capacity > 60)
-                .collect(Collectors.toList());
+        // 🔷 Grouping by bogie type (name)
+        Map<String, List<Bogie>> groupedBogies =
+                bogies.stream()
+                        .collect(Collectors.groupingBy(b -> b.name));
 
-        // Display filtered bogies
-        System.out.println("Filtered Bogies (Capacity > 60):\n");
+        // Display grouped result
+        System.out.println("Grouped Bogies:\n");
 
-        for (Bogie b : filteredBogies) {
-            b.display();
+        for (Map.Entry<String, List<Bogie>> entry : groupedBogies.entrySet()) {
+            System.out.println("Type: " + entry.getKey());
+
+            for (Bogie b : entry.getValue()) {
+                System.out.println("   Capacity: " + b.capacity);
+            }
         }
 
         // Verify original list unchanged
