@@ -1,5 +1,5 @@
 import java.util.*;
-import java.util.stream.Collectors;
+import java.util.stream.*;
 
 // Bogie class
 class Bogie {
@@ -19,30 +19,24 @@ class Bogie {
 public class Main {
     public static void main(String[] args) {
 
-        // Reuse list (can include duplicates for grouping test)
+        // Reuse list
         List<Bogie> bogies = new ArrayList<>();
 
         bogies.add(new Bogie("Sleeper", 72));
         bogies.add(new Bogie("AC Chair", 56));
         bogies.add(new Bogie("First Class", 24));
-        bogies.add(new Bogie("Sleeper", 70));   // duplicate type
-        bogies.add(new Bogie("AC Chair", 60));  // duplicate type
+        bogies.add(new Bogie("Sleeper", 70));
 
-        // 🔷 Grouping by bogie type (name)
-        Map<String, List<Bogie>> groupedBogies =
-                bogies.stream()
-                        .collect(Collectors.groupingBy(b -> b.name));
+        // 🔷 Step 1: Convert to stream
+        // 🔷 Step 2: Extract capacity
+        // 🔷 Step 3: Sum using reduce
 
-        // Display grouped result
-        System.out.println("Grouped Bogies:\n");
+        int totalCapacity = bogies.stream()
+                .map(b -> b.capacity)        // extract capacity
+                .reduce(0, Integer::sum);   // aggregate
 
-        for (Map.Entry<String, List<Bogie>> entry : groupedBogies.entrySet()) {
-            System.out.println("Type: " + entry.getKey());
-
-            for (Bogie b : entry.getValue()) {
-                System.out.println("   Capacity: " + b.capacity);
-            }
-        }
+        // Display result
+        System.out.println("Total Seating Capacity: " + totalCapacity);
 
         // Verify original list unchanged
         System.out.println("\nOriginal List (Unchanged):");
